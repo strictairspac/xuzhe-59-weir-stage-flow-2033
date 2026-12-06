@@ -1,7 +1,14 @@
 <script setup lang="ts">
-defineProps<{ title: string; hint: string }>()
+defineProps<{ kicker?: string; title: string; hint: string }>()
 </script>
 
 <template>
-  <header class="page-heading"><div><h1>{{ title }}</h1><p>{{ hint }}</p></div><slot /></header>
+  <header class="page-head">
+    <div>
+      <span v-if="kicker" class="kicker">{{ kicker }}</span>
+      <h1>{{ title }}</h1>
+      <p>{{ hint }}</p>
+    </div>
+    <slot />
+  </header>
 </template>
